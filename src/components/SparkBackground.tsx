@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
 
 interface Particle {
@@ -17,11 +17,11 @@ interface Particle {
 export default function SparkBackground() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const { theme } = useTheme();
-    const [mouse, setMouse] = useState({ x: -1000, y: -1000 });
+    const mouseRef = useRef({ x: -1000, y: -1000 });
 
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {
-            setMouse({ x: e.clientX, y: e.clientY });
+            mouseRef.current = { x: e.clientX, y: e.clientY };
         };
         window.addEventListener('mousemove', handleMouseMove);
         return () => window.removeEventListener('mousemove', handleMouseMove);
@@ -91,10 +91,10 @@ export default function SparkBackground() {
         const render = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const isDark = theme === 'dark';
+            const mouse = mouseRef.current;
 
             // Draw Mouse Aura (Gradient)
             if (mouse.x > 0) {
-                // Reduced cursor aura size from 300 to 150
                 const gradient = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 80);
                 gradient.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.12)' : 'rgba(37, 99, 235, 0.06)');
                 gradient.addColorStop(1, 'rgba(0,0,0,0)');
@@ -171,7 +171,7 @@ export default function SparkBackground() {
             window.removeEventListener('resize', resizeCanvas);
             cancelAnimationFrame(animationFrameId);
         };
-    }, [theme, mouse]);
+    }, [theme]);
 
     return (
         <canvas

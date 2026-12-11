@@ -9,8 +9,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
-  title: 'Nikhil Rajpurohit | Portfolio',
-  description: 'Full-Stack Engineer building web products.',
+  title: 'S Vinay | Portfolio',
+  description: 'Backend & Cloud Engineer building scalable systems.',
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Environment, ContactShadows, Float } from '@react-three/drei';
 import * as THREE from 'three';
@@ -93,19 +93,21 @@ const Scene = () => {
 export default function Avatar3D() {
     return (
         <div className="w-full h-full min-h-[300px] flex items-center justify-center relative z-10 transition-opacity duration-500">
-            <Canvas className="w-full h-full bg-transparent">
-                <PerspectiveCamera makeDefault position={[0, 0, 6]} fov={35} />
-                <ambientLight intensity={0.6} />
-                <spotLight position={[5, 10, 5]} angle={0.2} penumbra={1} intensity={1} />
+            <Suspense fallback={<div className="w-full h-full rounded-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />}>
+                <Canvas className="w-full h-full bg-transparent">
+                    <PerspectiveCamera makeDefault position={[0, 0, 6]} fov={35} />
+                    <ambientLight intensity={0.6} />
+                    <spotLight position={[5, 10, 5]} angle={0.2} penumbra={1} intensity={1} />
 
-                <Scene />
+                    <Scene />
 
-                <OrbitControls
-                    enableZoom={false}
-                    enablePan={false}
-                    enableRotate={false}
-                />
-            </Canvas>
+                    <OrbitControls
+                        enableZoom={false}
+                        enablePan={false}
+                        enableRotate={false}
+                    />
+                </Canvas>
+            </Suspense>
         </div>
     );
 }
