@@ -17,6 +17,11 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
@@ -26,4 +31,10 @@ body {
 ::selection {
   background: rgba(59, 130, 246, 0.2);
   color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

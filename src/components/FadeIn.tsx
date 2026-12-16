@@ -1,11 +1,14 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import React, { createContext, useContext } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const FadeInStaggerContext = createContext(false);
 
-const viewport = { once: true, margin: '0px 0px -200px' };
+const viewport = { once: true, margin: '0px 0px -60px' };
+
+// Ease-out expo — fast start, smooth settle. Feels natural and professional.
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function FadeIn(props: React.ComponentPropsWithoutRef<typeof motion.div>) {
     const shouldReduceMotion = useReducedMotion();
@@ -14,10 +17,10 @@ export function FadeIn(props: React.ComponentPropsWithoutRef<typeof motion.div>)
     return (
         <motion.div
             variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
                 visible: { opacity: 1, y: 0 },
             }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45, ease }}
             {...(isInStaggerGroup
                 ? {}
                 : {
@@ -40,7 +43,7 @@ export function FadeInStagger({
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewport}
-                transition={{ staggerChildren: faster ? 0.12 : 0.2 }}
+                transition={{ staggerChildren: faster ? 0.045 : 0.09 }}
                 {...props}
             />
         </FadeInStaggerContext.Provider>

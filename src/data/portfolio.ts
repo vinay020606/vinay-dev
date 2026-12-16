@@ -19,6 +19,9 @@ export interface Project {
 export interface Blog {
   title: string;
   url: string;
+  date?: string;
+  tag?: string;
+  readTime?: string;
 }
 
 export interface Resume {
@@ -101,35 +104,35 @@ export const projects: Project[] = [
     name: 'FinSearch',
     description: 'Microservices financial RAG engine pairing a Java 17 Spring Boot API Gateway with a Python FastAPI service. Delivers real-time synthesis via Server-Sent Events and cuts repeat query latency by 85% (sub-50ms) via Redis semantic vector caching. Features a two-stage hybrid retrieval pipeline with HyDE query expansion, SQL RRF (pgvector + GIN full-text), and Cross-Encoder reranking.',
     tech: ['Java 17', 'Spring Boot', 'Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'AWS S3', 'AWS Lambda', 'AWS SQS'],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/vinay020606/Finsearch',
   },
   {
     name: 'CloudVault',
     description: 'Distributed reverse-proxy storage gateway backed by AWS S3, reducing p95 file retrieval latency from 200ms to 3.8ms (48.4× speedup) for hot assets. Prevents cache stampedes under concurrent traffic via in-memory/Redis LRU cache with singleflight request coalescing, eliminating 98% of redundant S3 API calls. Enforces multi-tenant isolation with JWT, RBAC, and TLS termination.',
     tech: ['TypeScript', 'Node.js', 'Redis', 'MySQL', 'AWS S3', 'AWS Lambda', 'Docker'],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/vinay020606/CloudVault',
   },
   {
     name: 'DeployMe',
     description: 'Self-hosted PaaS deployment engine that clones Git repositories on webhook triggers, builds isolated Docker images in ephemeral containers, and deploys workloads to AWS ECS Fargate with dynamic reverse-proxy subdomain routing. Decoupled build orchestration from API ingestion via Apache Kafka, handling concurrent deployment bursts with zero dropped jobs. Streams real-time container build logs via Redis Pub/Sub and Socket.io WebSockets.',
     tech: ['Node.js', 'Docker', 'AWS ECS Fargate', 'Apache Kafka', 'Redis', 'Socket.io'],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/vinay020606/Deploy-Me',
   },
 ];
 
-export const blogs: Blog[] = [
-  {
-    title: 'Understanding Dynamic Routes and Slugs in Next.js (From Confusion to Clarity)',
-    url: 'https://medium.com/@rajpurohitnikhil008/understanding-dynamic-routes-and-slugs-in-next-js-from-confusion-to-clarity-10d638493708'
-  },
-  {
-    title: 'Understanding State Management in React: Context API v/s Zustand',
-    url: 'https://medium.com/@rajpurohitnikhil008/understanding-state-management-in-react-context-api-v-s-zustand-98e7272d3513'
-  }
-];
+// Add your blog posts here. Each entry supports optional date, tag, and readTime.
+// Example:
+// {
+//   title: 'Your Blog Title',
+//   url: 'https://medium.com/@yourprofile/your-post',
+//   date: 'Dec 2026',
+//   tag: 'System Design',
+//   readTime: '6 min read',
+// },
+export const blogs: Blog[] = [];
 
 export const social = {
-  linkedin: 'https://linkedin.com/in/s-vinay',
+  linkedin: 'https://www.linkedin.com/in/vinay-s-507b08325',
   github: 'https://github.com/vinay020606',
   email: 'mailto:jvinay170@gmail.com',
 };
@@ -145,15 +148,15 @@ export const resume: Resume = {
   ],
   experience: [
     {
-      role: 'Cloud & Infrastructure Engineering Intern',
+      role: 'SDE Intern (Backend, Cloud & Distributed Systems)',
       company: 'Archer IRM',
       duration: 'July 2026 – Present',
       location: 'Bengaluru, India',
       bullets: [
-        'Engineered a zero-data-loss live migration of 20 multi-tenant SaaS databases (~14,000 tables) from MySQL to PostgreSQL using AWS DMS and custom Python/SQL checksum validation scripts, completing cutover with under 5 minutes downtime.',
-        'Automated build, testing, and containerized deployment workflows in GitLab CI/CD using Python and Bash scripting, accelerating release cycles by 35% across multi-tenant environments.',
-        'Built automated Checkly synthetic API monitors and microservice health endpoints, reducing incident detection latency by 40%.',
-        'Debugged production container crash loops, network anomalies, and OS-level bottlenecks across Linux, AWS, and Kubernetes clusters using Coralogix and SolarWinds, cutting MTTR by 30%.',
+        'Architected an asynchronous batch evaluation engine in C# / .NET 10 on Kubernetes (EKS) using KEDA, consuming messages via 20s SQS long-polling and auto-scaling workers to up to 10 replicas, achieving a >99% task completion rate across multi-tenant workloads.',
+        'Engineered stateless REST microservices in ASP.NET Core (.NET 10) for tenant use-case resolution and data-hygiene orchestration, sustaining p95 latency <1s and 99.9% uptime under production load.',
+        'Built a responsive enterprise data-quality SPA using React 19, TypeScript 5.9, Redux Toolkit (RTK Query), and MUI 9, enabling tenants to inspect EDQI scores, audit rule executions, and drill into data findings.',
+        'Automated end-to-end build and deployment pipelines using GitLab CI, Kaniko, ArgoCD, and Kustomize, containerizing database migration jobs with schema lock-timeout retries for zero-downtime releases.',
       ],
     },
   ],
